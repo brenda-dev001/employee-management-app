@@ -43,4 +43,11 @@ class EmployeeRepository(
                 )
             ).await()
     }
+
+    suspend fun deleteEmployee(cpf: String){
+        db.collection("employees")
+            .document(cpf)
+            .delete()
+            .await()
+    }
 }

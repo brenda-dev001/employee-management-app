@@ -62,6 +62,20 @@ class EmployeeViewModel(
         }
     }
 
+    fun deleteEmployee(cpf: String){
+        viewModelScope.launch {
+            try {
+                repository.deleteEmployee(cpf)
+                listEmployees = listEmployees.filter {
+                    it.cpf != cpf
+                }
+                message = "Employee deleted successfully!"
+            }catch (e: Exception){
+                Log.e("EmployeeViewModel", "Unexpected error!", e)
+            }
+        }
+    }
+
     fun clearMessage(){
         message = ""
     }
