@@ -4,6 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.room.Room
+import com.example.employee_management_app.data.local.EmployeeDataBase
 import com.example.employee_management_app.data.repository.EmployeeRepository
 import com.example.employee_management_app.ui.navigation.AppNavigation
 import com.example.employee_management_app.ui.screens.EmployeeViewModel
@@ -18,7 +20,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val db = FirebaseFirestore.getInstance()
-        val repository = EmployeeRepository(db)
+        val localDataBase = Room.databaseBuilder(
+            applicationContext,
+            EmployeeDataBase::class.java,
+            "employees"
+        ).build()
+        val repository = EmployeeRepository(db, localDataBase)
         employeeViewModel = EmployeeViewModel(repository)
 
         setContent {
