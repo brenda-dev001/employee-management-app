@@ -58,6 +58,7 @@ import com.example.employee_management_app.ui.theme.Purple80
 fun HomeScreen(
     onInsertEmployeeClick: () -> Unit,
     onUpdateEmployeeClick: () -> Unit,
+    onBackupEmployeeClick: () -> Unit,
     viewModel: EmployeeViewModel
 ){
 
@@ -227,7 +228,7 @@ fun HomeScreen(
                 }
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Button(onClick = {},
+                    Button(onClick = {onBackupEmployeeClick()},
                         modifier = Modifier.width(90.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Purple80,
