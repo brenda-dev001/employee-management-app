@@ -55,6 +55,18 @@ fun EmployeeStatisticsScreen(
             )
         )
 
+        LaunchedEffect(Unit) {
+            viewModel.countEmployees()
+        }
+
+        LaunchedEffect(Unit) {
+            viewModel.getHighestSalary()
+        }
+
+        LaunchedEffect(Unit) {
+            viewModel.avarageAges()
+        }
+
         Spacer(modifier = Modifier.size(10.dp))
 
         Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -64,17 +76,17 @@ fun EmployeeStatisticsScreen(
             ) {
                 Row() {
                     Text(text = "Media age: ", fontSize = 17.sp)
-                    Text(text = "0.0", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Text(text = viewModel.avarageAges.toString(), fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 }
                 Spacer(modifier = Modifier.size(10.dp))
                 Row() {
                     Text(text = "Highest salary: ", fontSize = 17.sp)
-                    Text(text = "1522", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Text(text = viewModel.highestSalary.toString(), fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 }
                 Spacer(modifier = Modifier.size(10.dp))
                 Row() {
                     Text(text = "Employees quantity: ", fontSize = 17.sp)
-                    Text(text = "12", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Text(text = viewModel.count.toString(), fontSize = 17.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
