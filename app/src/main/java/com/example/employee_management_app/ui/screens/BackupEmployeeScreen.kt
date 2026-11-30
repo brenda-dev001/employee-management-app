@@ -57,6 +57,7 @@ import com.example.employee_management_app.ui.theme.Surface
 @Composable
 fun BackupEmployeeScreen(
     onHomeScreenClick : () -> Unit,
+    onStatisticsClick: () -> Unit,
     viewModel: EmployeeViewModel
 ){
 
@@ -176,7 +177,7 @@ fun BackupEmployeeScreen(
                 }
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Button(onClick = {},
+                    Button(onClick = {onStatisticsClick()},
                         modifier = Modifier.width(90.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Purple80,
