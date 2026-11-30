@@ -64,7 +64,7 @@ fun EmployeeStatisticsScreen(
         }
 
         LaunchedEffect(Unit) {
-            viewModel.avarageAges()
+            viewModel.averageAges()
         }
 
         Spacer(modifier = Modifier.size(10.dp))
