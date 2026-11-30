@@ -10,7 +10,10 @@ import com.example.employee_management_app.data.model.Employee
 interface EmployeeDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertEmployee(employee: EmployeeEntity)
+    suspend fun insertEmployees(employees : List<EmployeeEntity>)
+
+    @Query("DELETE FROM employees")
+    suspend fun deleteAllEmployees()
 
     @Query("SELECT * FROM employees")
     suspend fun getAll() : List<EmployeeEntity>
