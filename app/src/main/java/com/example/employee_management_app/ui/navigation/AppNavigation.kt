@@ -5,6 +5,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.employee_management_app.ui.screens.AddEmployeeScreen
+import com.example.employee_management_app.ui.screens.BackupEmployeeScreen
 import com.example.employee_management_app.ui.screens.EmployeeViewModel
 import com.example.employee_management_app.ui.screens.HomeScreen
 import com.example.employee_management_app.ui.screens.UpdateEmployeeScreen
@@ -28,6 +29,9 @@ fun AppNavigation(
                 onUpdateEmployeeClick = {
                     navController.navigate(Routes.UPDATE)
                 },
+                onBackupEmployeeClick = {
+                    navController.navigate(Routes.BACKUP)
+                },
                 viewModel = viewModel
             )
         }
@@ -45,6 +49,18 @@ fun AppNavigation(
             UpdateEmployeeScreen(
                 onBackClick = {
                     navController.popBackStack()
+                },
+                viewModel = viewModel
+            )
+        }
+
+        composable(Routes.BACKUP){
+            BackupEmployeeScreen(
+                onHomeScreenClick = {
+                    navController.popBackStack(
+                        route = Routes.HOME,
+                        inclusive = false
+                    )
                 },
                 viewModel = viewModel
             )
