@@ -59,6 +59,7 @@ fun HomeScreen(
     onInsertEmployeeClick: () -> Unit,
     onUpdateEmployeeClick: () -> Unit,
     onBackupEmployeeClick: () -> Unit,
+    onStatisticsClick: () -> Unit,
     viewModel: EmployeeViewModel
 ){
 
@@ -245,7 +246,7 @@ fun HomeScreen(
                 }
 
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Button(onClick = {},
+                    Button(onClick = {onStatisticsClick()},
                         modifier = Modifier.width(90.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = Purple80,
