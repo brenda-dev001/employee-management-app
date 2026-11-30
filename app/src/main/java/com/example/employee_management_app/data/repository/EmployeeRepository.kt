@@ -58,6 +58,31 @@ class EmployeeRepository(
             .await()
     }
 
+    suspend fun countEmployees(): Int{
+        return db.collection("employees")
+            .get()
+            .await()
+            .size()
+    }
+
+    suspend fun getHighestSalary() : Double{
+        return db.collection("employees")
+            .get()
+            .await()
+            .toObjects(Employee::class.java)
+            .maxOfOrNull { it.salary } ?: 0.0
+    }
+
+    suspend fun avarageAges(): Double{
+        val ages =  db.collection("employees")
+            .get()
+            .await()
+            .toObjects(Employee::class.java)
+            .map { it.age }
+
+        return if(ages.isEmpty()) 0.0 else ages.average()
+    }
+
     suspend fun backupEmployees(){
         val employees = db.collection("employees")
             .get()
