@@ -1,5 +1,6 @@
 package com.example.employee_management_app.data.repository
 
+import androidx.room.withTransaction
 import com.example.employee_management_app.data.local.EmployeeDataBase
 import com.example.employee_management_app.data.local.EmployeeEntity
 import com.example.employee_management_app.data.model.Employee
@@ -72,7 +73,11 @@ class EmployeeRepository(
                 salary = employee.salary
             )
         }
-        employeeDao.insertEmployees(backup)
+
+        localDataBase.withTransaction {
+            employeeDao.deleteAllEmployees()
+            employeeDao.insertEmployees(backup)
+        }
     }
 
     suspend fun getAllEmployeesLocal() : List<EmployeeEntity>{
