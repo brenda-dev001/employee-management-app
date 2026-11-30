@@ -7,4 +7,5 @@ object Routes {
     const val UPDATE = "update"
 
     const val BACKUP = "backup"
+    const val STATISTICS = "statistics"
 }
