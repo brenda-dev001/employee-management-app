@@ -2,6 +2,8 @@ package com.example.employee_management_app.ui.screens
 
 import android.util.Log
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableDoubleStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
@@ -24,6 +26,14 @@ class EmployeeViewModel(
     var listEmployeesLocal by mutableStateOf<List<EmployeeEntity>>(emptyList())
         private set
     var employee by mutableStateOf<Employee?>(null)
+    var count by mutableIntStateOf(0)
+        private set
+
+    var highestSalary by mutableDoubleStateOf(0.0)
+        private set
+
+    var avarageAges by mutableDoubleStateOf(0.0)
+        private set
 
     fun insertEmployee(employee: Employee){
         viewModelScope.launch {
@@ -93,6 +103,37 @@ class EmployeeViewModel(
         viewModelScope.launch {
             try {
                 listEmployeesLocal = repository.getAllEmployeesLocal()
+            }catch (e : Exception){
+                Log.e("EmployeeViewModel", "Unexpected error!", e)
+            }
+        }
+    }
+
+    fun countEmployees(){
+        viewModelScope.launch {
+            try {
+                count = repository.countEmployees()
+
+            }catch (e : Exception){
+                Log.e("EmployeeViewModel", "Unexpected error!", e)
+            }
+        }
+    }
+
+    fun getHighestSalary(){
+        viewModelScope.launch {
+            try {
+                highestSalary = repository.getHighestSalary()
+            }catch (e : Exception){
+                Log.e("EmployeeViewModel", "Unexpected error!", e)
+            }
+        }
+    }
+
+    fun averageAges(){
+        viewModelScope.launch {
+            try {
+                avarageAges = repository.getAverageAges()
             }catch (e : Exception){
                 Log.e("EmployeeViewModel", "Unexpected error!", e)
             }
