@@ -73,7 +73,7 @@ class EmployeeRepository(
             .maxOfOrNull { it.salary } ?: 0.0
     }
 
-    suspend fun avarageAges(): Double{
+    suspend fun getAverageAges(): Double{
         val ages =  db.collection("employees")
             .get()
             .await()
