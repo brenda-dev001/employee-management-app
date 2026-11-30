@@ -1,5 +1,6 @@
 package com.example.employee_management_app.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -47,6 +48,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Color.Companion.Red
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.ImeAction
 import com.example.employee_management_app.ui.theme.Purple80
 
@@ -60,6 +62,7 @@ fun HomeScreen(
 ){
 
     var search by remember { mutableStateOf("") }
+    val context = LocalContext.current
 
     Column(
         modifier = Modifier.fillMaxSize()
@@ -149,7 +152,9 @@ fun HomeScreen(
                                     )
                                 }
 
-                                Button(onClick = {},
+                                Button(onClick = {
+                                    viewModel.deleteEmployee(employee.cpf)
+                                },
                                     modifier = Modifier.size(50.dp),
                                     contentPadding = PaddingValues(0.dp),
                                     colors = ButtonDefaults.buttonColors(
@@ -254,8 +259,11 @@ fun HomeScreen(
                     }
                     Text(text = "Statistics", color = Primary, fontWeight = FontWeight.Bold)
                 }
-
             }
+        }
+        if (viewModel.message.isNotEmpty()){
+            Toast.makeText(context, viewModel.message, Toast.LENGTH_SHORT).show()
+            viewModel.clearMessage()
         }
     }
 }
